@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!-- saved from url=(0079)file:///C:/Users/RAHMAD/Downloads/Saiful_Grocery_Enquiry_System_Demo%20(2).html -->
+<html lang="hi"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saiful Grocery Store | Enquiry System Demo</title>
+<style>
+:root{--green:#176b45;--green2:#eaf5ee;--ink:#17231c;--muted:#65736b;--line:#dce6df;--bg:#f5f8f6;--white:#fff;--amber:#fff4d8}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--green);color:white;padding:18px max(18px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800}.tag{font-size:12px;opacity:.85;margin-top:4px}
+button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:white;color:var(--green);border:1px solid var(--line)}
+main{max-width:1100px;margin:26px auto;padding:0 16px}.hero{background:linear-gradient(120deg,#e7f4eb,#fff);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:20px}
+h1{margin:0 0 8px;font-size:28px}h2{font-size:20px;margin:0 0 14px}p{color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 3px 12px #173b2410}
+.product-icon{font-size:35px;background:var(--green2);width:62px;height:62px;display:grid;place-items:center;border-radius:14px;margin-bottom:12px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8cf;border-radius:9px;font:inherit;background:#fff}
+textarea{min-height:85px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.hidden{display:none!important}.tabs{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap}
+.tab{background:#e7eee9;color:var(--green)}.tab.active{background:var(--green);color:white}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--green2);border-radius:12px;padding:15px}.stat b{display:block;font-size:25px;color:var(--green);margin-top:5px}
+table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{background:#f0f6f2}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+.status{border-radius:20px;padding:5px 9px;background:#eef2ef;font-size:11px;font-weight:700}
+.note{background:var(--amber);border:1px solid #f0dca6;border-radius:12px;padding:12px;font-size:13px;line-height:1.5;margin-top:16px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 15px}
+.small{font-size:12px;color:var(--muted)}.right{margin-left:auto}
+@media(max-width:600px){h1{font-size:23px}.hero{padding:19px}header{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">🛒 Saiful Grocery Store</div><div class="tag">Customer Enquiry &amp; Owner Dashboard</div></div>
+ <button class="secondary" id="ownerBtn">Owner Login</button>
+</header>
+<main>
+<section id="customerView" class="hidden">
+ <div class="hero">
+  <h1>आपकी जरूरत का सामान, एक ही जगह</h1>
+  <p>प्रोडक्ट चुनें और पूछताछ भेजें। आपकी enquiry वेबसाइट पर जमा होगी।</p>
+ </div>
+ <h2>प्रोडक्ट / पूछताछ</h2>
+ <div class="grid">
+  <article class="card"><div class="product-icon">🥫</div><h3>किराना सामान</h3><p>दाल, चावल, आटा और रोजमर्रा का सामान।</p><button onclick="chooseProduct(&#39;किराना सामान&#39;)">पूछताछ करें</button></article>
+  <article class="card"><div class="product-icon">🧴</div><h3>घरेलू जरूरतें</h3><p>घर में उपयोग होने वाले जरूरी प्रोडक्ट।</p><button onclick="chooseProduct(&#39;घरेलू जरूरतें&#39;)">पूछताछ करें</button></article>
+  <article class="card"><div class="product-icon">📦</div><h3>थोक / Bulk Order</h3><p>ज्यादा मात्रा या विशेष ऑर्डर के लिए।</p><button onclick="chooseProduct(&#39;थोक / Bulk Order&#39;)">पूछताछ करें</button></article>
+ </div>
+ <div class="panel" id="enquiryPanel" style="margin-top:18px">
+  <h2>Customer Enquiry Form</h2>
+  <form id="enquiryForm">
+   <div class="row"><div><label>आपका नाम *</label><input id="custName" required="" placeholder="पूरा नाम"></div><div><label>मोबाइल नंबर *</label><input id="custPhone" required="" inputmode="tel" placeholder="मोबाइल नंबर"></div></div>
+   <div class="row"><div><label>किस चीज के बारे में पूछताछ है?</label><select id="product"><option>किराना सामान</option><option>घरेलू जरूरतें</option><option>थोक / Bulk Order</option><option>अन्य</option></select></div><div><label>मात्रा / Quantity</label><input id="qty" placeholder="जैसे 5 किलो / 10 पैकेट"></div></div>
+   <label>आपका सवाल / Requirement</label><textarea id="message" placeholder="कृपया अपनी जरूरत लिखें..."></textarea>
+   <button type="submit">Enquiry जमा करें</button> <span id="formMsg" class="small"></span>
+  </form>
+ </div>
+</section>
+
+<section id="loginView" class="panel hidden" style="max-width:480px;margin:30px auto">
+ <h2>Owner Login</h2><p>Owner Username और Password पहले से सेट हैं।</p>
+ <form id="loginForm"><label>Username</label><input id="username" required="" autocomplete="username" placeholder="Username"><label>Password</label><input id="password" type="password" required="" autocomplete="current-password" placeholder="Password"><button style="margin-top:15px">Login करें</button></form>
+ <p id="loginMsg" class="small"></p><button class="secondary" onclick="showCustomer()">वापस ग्राहक वेबसाइट पर</button>
+</section>
+
+<section id="adminView" class="">
+ <div class="row" style="align-items:center;margin-bottom:14px"><div><h2>Owner Dashboard</h2><p style="margin:3px 0">सभी ग्राहक enquiries यहाँ देखें और संभालें।</p></div><button class="secondary right" onclick="logout()">Logout</button></div>
+ <div class="stats"><div class="stat">कुल Queries<b id="totalCount">3</b></div><div class="stat">नई Queries<b id="newCount">3</b></div><div class="stat">पूरी हुई<b id="doneCount">0</b></div></div>
+ <div class="panel">
+  <div class="row" style="align-items:center;margin-bottom:13px"><input id="searchBox" placeholder="नाम, मोबाइल या प्रोडक्ट से खोजें"><button onclick="exportCSV()">CSV डाउनलोड</button></div>
+  <div class="table-wrap"><table><thead><tr><th>तारीख</th><th>ग्राहक</th><th>मोबाइल</th><th>प्रोडक्ट / मात्रा</th><th>सवाल</th><th>स्थिति</th><th>कार्रवाई</th></tr></thead><tbody id="queryRows"><tr><td>8/12/2026, 11:26:43 am</td><td>kayamat</td><td>7065375283</td><td>घरेलू जरूरतें<br>5 kg</td><td></td><td><select onchange="changeStatus(1796709403858,this.value)"><option selected="">नई</option><option>कॉल करना है</option><option>बात हो गई</option><option>पूरी हुई</option></select></td><td><a href="tel:7065375283">Call</a> · <button onclick="removeQuery(1796709403858)">Delete</button></td></tr><tr><td>8/12/2026, 11:22:08 am</td><td>kayamat</td><td>7065375283</td><td>घरेलू जरूरतें<br>5 kg</td><td></td><td><select onchange="changeStatus(1796709128842,this.value)"><option selected="">नई</option><option>कॉल करना है</option><option>बात हो गई</option><option>पूरी हुई</option></select></td><td><a href="tel:7065375283">Call</a> · <button onclick="removeQuery(1796709128842)">Delete</button></td></tr><tr><td>8/12/2026, 11:18:18 am</td><td>saiful</td><td>2563698547</td><td>घरेलू जरूरतें<br>5 kg</td><td></td><td><select onchange="changeStatus(1796708898413,this.value)"><option selected="">नई</option><option>कॉल करना है</option><option>बात हो गई</option><option>पूरी हुई</option></select></td><td><a href="tel:2563698547">Call</a> · <button onclick="removeQuery(1796708898413)">Delete</button></td></tr></tbody></table></div>
+  <p class="small">मोबाइल नंबर पर कॉल करने के लिए Call दबाएँ। Status बदलने पर बदलाव इसी ब्राउज़र में सेव होगा।</p>
+ </div>
+</section>
+<div class="note"><b>महत्वपूर्ण:</b> यह HTML डेमो है। Owner Login: Username <b>SAIF1</b>, Password <b>SAIF1</b>। Enquiry डेटा इसी डिवाइस के browser में सेव होता है। असली वेबसाइट पर सुरक्षित ऑनलाइन अकाउंट और सभी डिवाइस से उपलब्ध Database के लिए server/backend और database hosting से जोड़ना जरूरी है।
+</div></main>
+<footer>Saiful Grocery Store · Enquiry System Demo</footer>
+<script>
+const KEY='saiful_demo_queries_v1';
+const OWNER_USER='SAIF1', OWNER_PASS='SAIF1';
+let queries=JSON.parse(localStorage.getItem(KEY)||'[]');
+function el(id){return document.getElementById(id)}
+function save(){localStorage.setItem(KEY,JSON.stringify(queries))}
+function show(id){['customerView','loginView','adminView'].forEach(x=>el(x).classList.toggle('hidden',x!==id))}
+function showCustomer(){show('customerView')}
+function chooseProduct(p){el('product').value=p;el('enquiryPanel').scrollIntoView({behavior:'smooth'})}
+el('ownerBtn').onclick=()=>{show('loginView');el('loginMsg').textContent='';el('username').value='';el('password').value=''}
+el('enquiryForm').onsubmit=e=>{
+ e.preventDefault();
+ const q={id:Date.now(),date:new Date().toLocaleString('hi-IN'),name:el('custName').value.trim(),phone:el('custPhone').value.trim(),product:el('product').value,qty:el('qty').value.trim(),message:el('message').value.trim(),status:'नई'};
+ queries.unshift(q);save();e.target.reset();el('formMsg').textContent='आपकी enquiry जमा हो गई है। धन्यवाद!';setTimeout(()=>el('formMsg').textContent='',4000);
+};
+el('loginForm').onsubmit=e=>{
+ e.preventDefault();
+ if(el('username').value.trim().toUpperCase()===OWNER_USER && el('password').value===OWNER_PASS){el('loginMsg').textContent='';show('adminView');render()}
+ else el('loginMsg').textContent='Username या Password सही नहीं है।';
+};
+function logout(){show('customerView')}
+function render(){
+ const s=(el('searchBox').value||'').toLowerCase();
+ const filtered=queries.filter(q=>(q.name+' '+q.phone+' '+q.product+' '+q.message).toLowerCase().includes(s));
+ el('totalCount').textContent=queries.length;el('newCount').textContent=queries.filter(q=>q.status==='नई').length;el('doneCount').textContent=queries.filter(q=>q.status==='पूरी हुई').length;
+ el('queryRows').innerHTML=filtered.map(q=>`<tr><td>${esc(q.date)}</td><td>${esc(q.name)}</td><td>${esc(q.phone)}</td><td>${esc(q.product)}<br>${esc(q.qty)}</td><td>${esc(q.message)}</td><td><select onchange="changeStatus(${q.id},this.value)">${['नई','कॉल करना है','बात हो गई','पूरी हुई'].map(x=>`<option ${q.status===x?'selected':''}>${x}</option>`).join('')}</select></td><td><a href="tel:${encodeURIComponent(q.phone)}">Call</a> · <button onclick="removeQuery(${q.id})">Delete</button></td></tr>`).join('')||'<tr><td colspan="7">अभी कोई enquiry नहीं मिली।</td></tr>';
+}
+function esc(v){return String(v||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function changeStatus(id,v){queries=queries.map(q=>q.id===id?{...q,status:v}:q);save();render()}
+function removeQuery(id){if(confirm('क्या यह enquiry हटानी है?')){queries=queries.filter(q=>q.id!==id);save();render()}}
+el('searchBox').addEventListener('input',render);
+function exportCSV(){const rows=[['Date','Name','Phone','Product','Quantity','Message','Status'],...queries.map(q=>[q.date,q.name,q.phone,q.product,q.qty,q.message,q.status])];const csv=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\\r\\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='saiful-enquiries.csv';a.click();URL.revokeObjectURL(a.href)}
+</script>
+
+</body></html>
